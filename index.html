@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Ingeniería Económica – Guía interactiva</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+    <style>
+        :root{--bg:#fbfaf5;--surf:#fff;--ink:#16231b;--mut:#55655b;--g:#0b5d2a;--g2:#e3f0e6;--y:#f2b705;--line:#d9ded6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+        @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a13;--surf:#16251b;--ink:#eef3ea;--mut:#a8b8ac;--g:#7fd49a;--g2:#1c3324;--y:#f2b705;--line:#2c4234;color-scheme:dark}}
+        :root[data-theme="dark"]{--bg:#0f1a13;--surf:#16251b;--ink:#eef3ea;--mut:#a8b8ac;--g:#7fd49a;--g2:#1c3324;--y:#f2b705;--line:#2c4234;color-scheme:dark}
+        html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+        *,*::before,*::after{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+        body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+        nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px 16px}
+        nav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:15px}
+        nav a:hover,nav a:focus-visible{background:var(--g2);outline:2px solid var(--y)}
+        .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+        header.hero{padding:12vh 0 4vh}
+        h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1;margin:0 0 20px;font-weight:800;letter-spacing:-.03em}
+        .lead{font-size:1.2rem;color:var(--mut);max-width:560px}
+        .meta{margin-top:24px;font-size:15px;color:var(--mut)}
+        .px{height:78vh;display:flex;align-items:center;justify-content:center;overflow:visible}
+        .px figure{margin:0;width:min(560px,76vw)}
+        .px img{display:block;width:100%;border-radius:10px;will-change:transform,opacity}
+        .px figcaption{margin-top:14px;text-align:center;color:var(--mut);font-size:15px}
+        section.t{padding:56px 0;border-top:1px solid var(--line)}
+        h2{font-size:clamp(1.8rem,4.5vw,2.6rem);margin:0 0 12px;letter-spacing:-.02em;line-height:1.1}
+        h3{margin:28px 0 8px;font-size:1.15rem}
+        p{margin:0 0 12px;max-width:68ch}
+        ul{padding-left:20px;max-width:68ch}
+        .fm{background:var(--g2);border-left:5px solid var(--y);padding:14px 18px;margin:16px 0;font:italic 400 1.15rem/1.9 "Source Serif 4",Georgia,serif;border-radius:4px;overflow-x:auto}
+        .ex{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
+        .ex h4{margin:0 0 6px;font-size:1.05rem}
+        .ex .st{color:var(--mut);font-size:15px;margin-bottom:14px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+        label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px}
+        input,select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+        input:focus-visible,select:focus-visible{outline:2px solid var(--y)}
+        .out{margin-top:16px;padding:14px 16px;background:var(--g2);border-radius:8px;font-size:16px;overflow-x:auto}
+        .out b{color:var(--g)}
+        .out div+div{margin-top:4px}
+        footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+        @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    </style>
+</head>
+<body>
+<nav aria-label="Temas">
+    <a href="#intro">Introducción</a><a href="#simple">Interés simple</a><a href="#descuento">Descuento simple</a><a href="#compuesto">Interés compuesto</a><a href="#tasas">Tasas equivalentes</a><a href="#valor">Ecuaciones de valor</a><a href="#anualidades">Anualidades</a><a href="#gradientes">Gradientes</a><a href="#amortizacion">Amortización y TIR</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<header class="hero"><div class="wrap">
+    <h1>Ingeniería Económica<br>para sistemas</h1>
+    <p class="lead">Conceptos, fórmulas y ejercicios de la asignatura. En cada ejercicio puedes cambiar los datos y el resultado se recalcula al instante.</p>
+    <p class="meta">Carrera de Computación en línea · Universidad Agraria del Ecuador · Ciclo II 2026–2027<br>Autores: [escribir aquí los nombres del equipo, máximo 5]</p>
+</div></header>
+
+<div class="px"><figure><img class="pimg" alt="Imagen de ejemplo: valor del dinero en el tiempo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><rect width='800' height='500' fill='%230b5d2a'/><circle cx='400' cy='250' r='110' fill='%23f2b705'/><text x='400' y='275' font-size='90' text-anchor='middle' fill='%230b5d2a' font-family='Georgia'>$</text></svg>"><figcaption>El valor del dinero cambia con el tiempo</figcaption></figure></div>
+
+<main class="wrap">
+
+    <section class="t" id="intro">
+        <h2>¿Qué es la Ingeniería Económica?</h2>
+        <p>Permite comparar alternativas de inversión y proyectos considerando el valor del dinero en el tiempo, los costos, los beneficios y el rendimiento esperado. Las decisiones se apoyan en tres elementos: flujos de efectivo, tiempo y tasas de interés.</p>
+        <h3>Relación con Ingeniería en Sistemas</h3>
+        <p>Antes de desarrollar un sistema, contratar un servicio en la nube o automatizar un proceso se comparan:</p>
+        <ul><li>Costo inicial: desarrollo, equipos, licencias e implementación.</li><li>Costos de operación: nube, mantenimiento, soporte y personal.</li><li>Beneficios: ahorro de tiempo, menos errores, más ingresos.</li><li>Momento de los flujos: cuándo se paga y cuándo se recibe.</li><li>Riesgos: obsolescencia, seguridad y dependencia de proveedores.</li></ul>
+        <h3>Conceptos básicos</h3>
+        <ul><li><b>Capital (C o P):</b> dinero inicial invertido o prestado.</li><li><b>Valor presente (VP):</b> equivalente hoy de una cantidad futura.</li><li><b>Monto (M o F):</b> capital más interés al final del plazo.</li><li><b>Interés (I):</b> I = M − C. Depende del capital, la tasa, el tiempo y el riesgo.</li><li><b>Tasa (i):</b> precio del dinero por periodo; 12 % anual = 0,12 por año.</li></ul>
+        <p>Regla de oro: la tasa y el tiempo deben estar en la misma unidad.</p>
+    </section>
+
+    <section class="t" id="simple">
+        <h2>Interés simple</h2>
+        <p>El interés se calcula siempre sobre el capital inicial; los intereses de periodos anteriores no se suman a la base.</p>
+        <div class="fm">I = C · i · n &nbsp;&nbsp; M = C + I = C(1 + i·n)<br>C = I / (i·n) &nbsp;&nbsp; i = I / (C·n) &nbsp;&nbsp; n = I / (C·i)</div>
+        <p>Conversión de tiempo: si la tasa es anual y el plazo son 7 meses, n = 7/12. En el año comercial, 1 año = 360 días y 1 mes = 30 días.</p>
+        <div data-ex="simpleM,simple,tasa,tiempo,capital,deposito,ayres"></div>
+    </section>
+
+    <section class="t" id="descuento">
+        <h2>Descuento simple y valor presente</h2>
+        <p>El valor presente de una deuda, antes de su vencimiento, se obtiene dividiendo el monto entre (1 + i·n). El descuento es el costo de recibir antes el dinero prometido por un documento.</p>
+        <div class="fm">Descuento racional: C = M / (1 + i·n) &nbsp; D = M − C<br>Descuento comercial (anticipado): D = F·d·n &nbsp; P = F(1 − d·n)<br>Tasa real equivalente: i = d / (1 − n·d)</div>
+        <p>El cobro de intereses por anticipado, como el del chulquero, está prohibido por ley; la tasa real siempre supera a la tasa de descuento.</p>
+        <div data-ex="vps,anticipado,montos,amsimple"></div>
+    </section>
+
+    <div class="px"><figure><img class="pimg" alt="Imagen de ejemplo: capitalización del interés" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><rect width='800' height='500' fill='%23f2b705'/><rect x='170' y='290' width='90' height='120' fill='%230b5d2a'/><rect x='300' y='230' width='90' height='180' fill='%230b5d2a'/><rect x='430' y='160' width='90' height='250' fill='%230b5d2a'/><rect x='560' y='80' width='90' height='330' fill='%230b5d2a'/></svg>"><figcaption>Con interés compuesto, la diferencia crece con el tiempo</figcaption></figure></div>
+
+    <section class="t" id="compuesto">
+        <h2>Interés compuesto</h2>
+        <p>Los intereses se suman al capital, de modo que cada periodo genera interés sobre el nuevo monto capitalizado. Con $1.000 al 10 % anual por 3 años: simple da $1.300 y compuesto $1.331.</p>
+        <div class="fm">M = C(1 + i/p)<sup>np</sup> &nbsp;&nbsp; C = M / (1 + i/p)<sup>np</sup> &nbsp;&nbsp; I = M − C</div>
+        <p>i es la tasa anual capitalizable p veces por año (mensual p=12, bimestral p=6, trimestral p=4, semestral p=2, quincenal p=24, semanal p=52); n es el plazo en años.</p>
+        <div data-ex="comp,comp2,compc,compc5,comp6,comp9,tiempoC,tasaC,contado,c13,c14,c15"></div>
+    </section>
+
+    <section class="t" id="tasas">
+        <h2>Tasas nominal, efectiva y equivalente</h2>
+        <p>La tasa nominal es una tasa de referencia que no se aplica directamente al capital. La efectiva es la que realmente actúa sobre el capital. Dos tasas son equivalentes si, con distintos periodos de capitalización, producen el mismo interés en el mismo plazo.</p>
+        <div class="fm">(1 + j₁/p₁)<sup>p₁</sup> = (1 + j₂/p₂)<sup>p₂</sup><br>Efectiva anual: ie = (1 + j/p)<sup>p</sup> − 1</div>
+        <div data-ex="equiv,comparar"></div>
+    </section>
+
+    <section class="t" id="valor">
+        <h2>Ecuaciones de valor equivalente</h2>
+        <p>Dos conjuntos de pagos son equivalentes si tienen el mismo valor en una fecha focal, con la misma tasa. Procedimiento: dibujar la línea de tiempo, elegir la fecha focal, convertir la tasa a la periodicidad de los flujos, trasladar cada flujo (capitalizar o descontar), igualar y despejar.</p>
+        <div class="fm">Al futuro: VF = VP(1 + i)<sup>n</sup> &nbsp;&nbsp; Al presente: VP = VF / (1 + i)<sup>n</sup></div>
+        <p>Errores frecuentes: mezclar tasa anual con periodos mensuales, sumar importes de fechas distintas, usar un exponente incorrecto y redondear demasiado pronto.</p>
+        <svg viewBox="0 0 600 90" role="img" aria-label="Línea de tiempo: deuda hoy, deuda en el mes 2, fecha focal en el mes 3" style="width:100%;max-width:600px"><line x1="30" y1="45" x2="570" y2="45" stroke="currentColor" stroke-width="3"/><g fill="#f2b705" stroke="currentColor"><circle cx="30" cy="45" r="8"/><circle cx="390" cy="45" r="8"/><circle cx="570" cy="45" r="8"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="30" y="20">$3.000 y pago $2.000</text><text x="390" y="20">$2.000 deuda</text><text x="570" y="20">X (fecha focal)</text><text x="30" y="78">mes 0</text><text x="390" y="78">mes 2</text><text x="570" y="78">mes 3</text></g></svg>
+        <div data-ex="vfvp,valor,digna,diario,t1,t2,t3,t4,t5,t6,t7,t8,t9"></div>
+    </section>
+
+    <div class="px"><figure><img class="pimg" alt="Imagen de ejemplo: serie de pagos periódicos" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'><rect width='800' height='500' fill='%23155d8a'/><line x1='80' y1='250' x2='720' y2='250' stroke='white' stroke-width='6'/><g fill='%23f2b705'><circle cx='160' cy='250' r='24'/><circle cx='300' cy='250' r='24'/><circle cx='440' cy='250' r='24'/><circle cx='580' cy='250' r='24'/><circle cx='700' cy='250' r='24'/></g></svg>"><figcaption>Las anualidades son pagos iguales a intervalos iguales</figcaption></figure></div>
+
+    <section class="t" id="anualidades">
+        <h2>Anualidades</h2>
+        <p>Una anualidad es una sucesión de pagos (rentas) generalmente iguales, a intervalos iguales y con interés compuesto. La palabra no implica pagos anuales: pueden ser mensuales, semanales o diarios.</p>
+        <ul><li>Ordinaria o vencida: pagos al final de cada periodo.</li><li>Anticipada: pagos al comienzo de cada periodo.</li><li>Cierta: se conocen las fechas extremas. Eventual: al menos una fecha es desconocida.</li><li>Inmediata: paga desde el primer periodo. Diferida: el primer pago se retrasa.</li><li>Simple: la frecuencia de pago coincide con la de capitalización. General: son distintas.</li><li>Perpetua: los pagos no tienen fin.</li></ul>
+        <div class="fm">Monto ordinaria: M = R[((1 + i/p)<sup>np</sup> − 1) / (i/p)]<br>Valor presente ordinaria: C = R[(1 − (1 + i/p)<sup>−np</sup>) / (i/p)]<br>Anticipada: se multiplica por (1 + i/p)</div>
+        <div data-ex="anual,vencida,anticipada,cierta,eventual,inmediata,diferida,simpleA,general,reqv,perpetua,ahorro,multiple,resumen"></div>
+    </section>
+
+    <section class="t" id="gradientes">
+        <h2>Gradientes</h2>
+        <p>Un gradiente es una serie de flujos periódicos que cambia según una regla: en una cantidad fija G (aritmético) o en un porcentaje g (geométrico). Se usan en mantenimiento creciente, licencias con reajuste, ingresos proyectados y costos de nube sujetos a inflación.</p>
+        <div class="fm">Aritmético: A<sub>t</sub> = A₁ + (t − 1)G &nbsp; VP = Σ A<sub>t</sub>/(1 + i)<sup>t</sup><br>Geométrico: A<sub>t</sub> = A₁(1 + g)<sup>t−1</sup> &nbsp; VP = A₁[1 − ((1+g)/(1+i))<sup>n</sup>] / (i − g)</div>
+        <div data-ex="grad,gradg"></div>
+    </section>
+
+    <section class="t" id="amortizacion">
+        <h2>Amortización, TIR y CAUE</h2>
+        <p>Amortizar es pagar una deuda con cuotas periódicas que cubren interés y capital. Con interés simple la cuota es (C + I)/n. Con interés compuesto (cuota fija) se usa la fórmula de la anualidad: el interés de cada periodo es el saldo por la tasa, y el resto de la cuota reduce el capital.</p>
+        <div class="fm">Cuota fija: R = C·i / (1 − (1 + i)<sup>−n</sup>)<br>VAN = −I₀ + Σ F<sub>t</sub>/(1 + i)<sup>t</sup> &nbsp; TIR: tasa con VAN = 0<br>CAUE = VAN · i / (1 − (1 + i)<sup>−n</sup>)</div>
+        <p>Si VAN &gt; 0 (o TIR mayor que la tasa mínima) el proyecto conviene. Un CAUE positivo es un beneficio anual equivalente.</p>
+        <div data-ex="amort,tir"></div>
+    </section>
+
+    <footer id="fuentes">
+        <p><b>Fuentes.</b> Blank, L. y Tarquin, A. (2020). <i>Ingeniería económica</i> (8.ª ed.). McGraw-Hill. · Ayres, F. <i>Matemáticas financieras</i>. McGraw-Hill. · Villalobos, J. L. <i>Matemáticas financieras</i>. Pearson. · Material de clase de Ing. María del Pilar Avilés Vera, Universidad Agraria del Ecuador.</p>
+    </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+    (function(){
+    var f=function(n){return isFinite(n)?n.toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'};
+    var pc=function(n){return isFinite(n)?f(n*100)+' %':'—'};
+    var row=function(a,b){return '<div>'+a+' <b>'+b+'</b></div>'};
+    var P=function(x){return Math.pow(x[0],x[1])};
+    var EX={
+    simple:{t:'Interés producido en un tiempo dado',s:'¿Qué interés produce un capital de $40.000 en 1 año, 7 meses y 21 días al 24 % anual?',
+     F:[['C','Capital ($)',40000],['i','Tasa anual (%)',24],['y','Años',1],['m','Meses',7],['d','Días',21]],
+     fn:function(v){var n=(v.y*360+v.m*30+v.d)/360,I=v.C*v.i/100*n;return row('n =',f(n)+' años')+row('I = C·i·n =','$'+f(I))+row('M = C + I =','$'+f(v.C+I))}},
+    tasa:{t:'Hallar la tasa de interés',s:'¿A qué tasa estuvo invertido un capital de $110.000 que en 2 años y 5 meses produjo $39.875 de interés?',
+     F:[['C','Capital ($)',110000],['I','Interés ($)',39875],['y','Años',2],['m','Meses',5]],
+     fn:function(v){var n=v.y+v.m/12;return row('n =',f(n)+' años')+row('i = I/(C·n) =',pc(v.I/(v.C*n)))}},
+    tiempo:{t:'Hallar el tiempo',s:'¿Cuánto tiempo estuvo invertido un capital de $85.000 que produjo $35.700 de interés a 21 % anual?',
+     F:[['C','Capital ($)',85000],['I','Interés ($)',35700],['i','Tasa anual (%)',21]],
+     fn:function(v){var n=v.I/(v.C*v.i/100);return row('n = I/(C·i) =',f(n)+' años ('+f(n*12)+' meses)')}},
+    capital:{t:'Hallar el capital',s:'¿Qué capital al 12 % anual produce $15.000 de interés en 10 meses?',
+     F:[['I','Interés ($)',15000],['i','Tasa anual (%)',12],['m','Meses',10]],
+     fn:function(v){return row('C = I/(i·n) =','$'+f(v.I/(v.i/100*v.m/12)))}},
+    vps:{t:'Valor presente con interés simple',s:'Encontrar el valor presente, al 6 % simple, de $1.500 con vencimiento en 9 meses.',
+     F:[['M','Monto a pagar ($)',1500],['i','Tasa anual (%)',6],['m','Meses',9]],
+     fn:function(v){var C=v.M/(1+v.i/100*v.m/12);return row('C = M/(1 + i·n) =','$'+f(C))+row('Descuento D = M − C =','$'+f(v.M-C))}},
+    anticipado:{t:'Descuento anticipado (chulquero)',s:'Un chulquero presta $30.000 por 8 meses y cobra 35 % por anticipado. ¿Cuál es el descuento, el capital líquido y la tasa real?',
+     F:[['F','Monto del préstamo ($)',30000],['d','Tasa de descuento anual (%)',35],['m','Meses',8]],
+     fn:function(v){var n=v.m/12,d=v.d/100,D=v.F*d*n;return row('D = F·d·n =','$'+f(D))+row('P = F − D =','$'+f(v.F-D))+row('Tasa real i = d/(1 − n·d) =',pc(d/(1-n*d)))}},
+    montos:{t:'Diagrama de tiempo: financiar tres montos',s:'¿Cuánto invertir el 15 de febrero al 5,1 % simple anual para disponer de $7.000 (83 días), $15.500 (125 días) y $10.000 (311 días)?',
+     F:[['i','Tasa anual (%)',5.1],['a','Monto 1 ($)',7000],['da','Días 1',83],['b','Monto 2 ($)',15500],['db','Días 2',125],['c','Monto 3 ($)',10000],['dc','Días 3',311]],
+     fn:function(v){var g=function(M,d){return M/(1+v.i/100*d/360)},x=g(v.a,v.da),y=g(v.b,v.db),z=g(v.c,v.dc);return row('C₁ =','$'+f(x))+row('C₂ =','$'+f(y))+row('C₃ =','$'+f(z))+row('Inversión inicial =','$'+f(x+y+z))}},
+    comp:{t:'Monto compuesto',s:'Monto que se acumula en 1 año si $100 se invierten al 10 % compuesto trimestralmente.',
+     F:[['C','Capital ($)',100],['j','Tasa anual (%)',10],['p','Capitalizaciones por año',4],['n','Años',1]],
+     fn:function(v){var M=v.C*P([1+v.j/100/v.p,v.p*v.n]);return row('np =',f(v.p*v.n))+row('M = C(1 + i/p)^np =','$'+f(M))+row('I = M − C =','$'+f(M-v.C))}},
+    compc:{t:'Capital para un monto preestablecido',s:'¿Qué capital invertir al 12,69 % anual capitalizable por bimestre para tener $40.000 en 10 meses? ¿A cuánto ascienden los intereses?',
+     F:[['M','Monto deseado ($)',40000],['j','Tasa anual (%)',12.69],['p','Capitalizaciones por año',6],['m','Meses',10]],
+     fn:function(v){var np=v.p*v.m/12,C=v.M/P([1+v.j/100/v.p,np]);return row('np =',f(np))+row('C = M/(1 + i/p)^np =','$'+f(C))+row('Intereses =','$'+f(v.M-C))}},
+    equiv:{t:'Tasa equivalente',s:'¿Cuál es la tasa anual capitalizable por semestre equivalente al 12,96 % anual compuesto por mes?',
+     F:[['j','Tasa dada (% anual)',12.96],['p1','Capitaliza p₁ veces por año',12],['p2','Tasa buscada: p₂ veces por año',2]],
+     fn:function(v){var ie=P([1+v.j/100/v.p1,v.p1])-1,j2=v.p2*(P([1+ie,1/v.p2])-1);return row('Efectiva anual =',pc(ie))+row('Tasa equivalente j₂ =',pc(j2))}},
+    comparar:{t:'Toma de decisiones al invertir',s:'El arquitecto Gómez compara: a) 21,5 % capitalizable por semestre, b) 20,6 % por semana, c) 20,68 % por mes. ¿Cuál conviene?',
+     F:[['a','Opción a (%)',21.5],['pa','p a',2],['b','Opción b (%)',20.6],['pb','p b',52],['c','Opción c (%)',20.68],['pc','p c',12]],
+     fn:function(v){var e=function(j,p){return P([1+j/100/p,p])-1},A=e(v.a,v.pa),B=e(v.b,v.pb),C=e(v.c,v.pc),m=Math.max(A,B,C),n=m==A?'a':m==B?'b':'c';return row('Efectiva a =',pc(A))+row('Efectiva b =',pc(B))+row('Efectiva c =',pc(C))+row('Mejor opción:','la '+n)}},
+    valor:{t:'Ecuación de valor con fecha focal',s:'Una deuda de $3.000 vence hoy y otra de $2.000 en 2 meses. Se propone pagar $2.000 hoy y X en la fecha focal (mes 3) al 2 % mensual.',
+     F:[['a','Deuda hoy ($)',3000],['b','Deuda posterior ($)',2000],['t','Mes de la deuda posterior',2],['h','Pago hoy ($)',2000],['i','Tasa mensual (%)',2],['k','Mes focal',3]],
+     fn:function(v){var q=1+v.i/100,X=v.a*P([q,v.k])+v.b*P([q,v.k-v.t])-v.h*P([q,v.k]);return row('Obligaciones en el mes '+v.k+' =','$'+f(v.a*P([q,v.k])+v.b*P([q,v.k-v.t])))+row('X =','$'+f(X))}},
+    anual:{t:'Monto y valor presente de una anualidad',s:'Calcula el monto (VF) y el valor presente (VP) de rentas iguales, ordinarias o anticipadas.',
+     F:[['R','Renta ($)',500],['j','Tasa anual (%)',12],['p','Pagos y capitalizaciones por año',12],['y','Años',2],['k','Tipo',0,['Ordinaria (vencida)','Anticipada']]],
+     fn:function(v){var i=v.j/100/v.p,n=v.p*v.y,u=P([1+i,n]),M=v.R*(u-1)/i,C=v.R*(1-1/u)/i,a=v.k==1?1+i:1;return row('i por periodo =',pc(i))+row('Periodos n =',f(n))+row('Monto M =','$'+f(M*a))+row('Valor presente C =','$'+f(C*a))}},
+    grad:{t:'Gradiente aritmético',s:'Costos de mantenimiento: $1.000 al final del año 1, con aumento de $200 por año durante 5 años, a 10 % anual.',
+     F:[['A','Primer pago A₁ ($)',1000],['G','Incremento G ($)',200],['n','Años',5],['i','Tasa anual (%)',10]],
+     fn:function(v){var vp=0,q=1+v.i/100,k;for(k=1;k<=v.n;k++)vp+=(v.A+(k-1)*v.G)/P([q,k]);return row('Último pago =','$'+f(v.A+(v.n-1)*v.G))+row('VP =','$'+f(vp))+row('VF al año n =','$'+f(vp*P([q,v.n])))}},
+    gradg:{t:'Gradiente geométrico',s:'Un servicio en la nube cuesta $1.000 el año 1 y se reajusta 5 % por año durante 5 años. Tasa 10 % anual.',
+     F:[['A','Primer pago A₁ ($)',1000],['g','Crecimiento g (%)',5],['n','Años',5],['i','Tasa anual (%)',10]],
+     fn:function(v){var g=v.g/100,i=v.i/100,vp=Math.abs(i-g)<1e-9?v.n*v.A/(1+i):v.A*(1-P([(1+g)/(1+i),v.n]))/(i-g);return row('Último pago =','$'+f(v.A*P([1+g,v.n-1])))+row('VP =','$'+f(vp))+row('VF =','$'+f(vp*P([1+i,v.n])))}}
+    };
+    var FM={simpleM:'I = C·i·n; M = C + I',simple:'I = C·i·n; n = días/360',tasa:'i = I / (C·n)',tiempo:'n = I / (C·i)',capital:'C = I / (i·n)',deposito:'M = C(1 + i·n) a la fecha común; disponible = depósitos − retiro',ayres:'Σ obligaciones(1 + i·n) = Σ pagos(1 + i·n) en la fecha focal',vps:'C = M / (1 + i·n)',anticipado:'D = F·d·n; P = F − D; i = d/(1 − n·d)',montos:'C = M / (1 + i·d/360), sumados',amsimple:'I = C·i·n; cuota = (C + I)/n',comp:'M = C(1 + i/p)^np',comp2:'M = C(1 + i/p)^np',compc:'C = M / (1 + i/p)^np',compc5:'C = M / (1 + i/p)^np',comp6:'M = C(1 + i/p)^np',comp9:'M = C(1 + i/p)^np',tiempoC:'n = ln(M/C) / (p·ln(1 + i/p))',tasaC:'i = p[(M/C)^(1/np) − 1]',contado:'Precio = anticipo + pago/(1 + i/p)^np',equiv:'(1 + j₁/p₁)^p₁ = (1 + j₂/p₂)^p₂',comparar:'ie = (1 + j/p)^p − 1',vfvp:'VF = VP(1 + i)^n; VP = VF/(1 + i)^n',valor:'Σ obligaciones en la fecha focal = Σ pagos en la fecha focal',digna:'P(1+i)^F = A(1+i)^(F−t₁) + B(1+i)^(F−t₂) + X(1+i)^(F−T)',diario:'X = A(1 + i/p)^n₁ + B(1 + i/p)^−n₂',anual:'M = R[((1+i)^n − 1)/i]; C = R[(1 − (1+i)^−n)/i]; anticipada × (1+i)',perpetua:'C = R / i',grad:'VP = Σ [A₁ + (t−1)G]/(1+i)^t',gradg:'VP = A₁[1 − ((1+g)/(1+i))^n]/(i − g)',amort:'R = C·i / (1 − (1+i)^−n)',tir:'VAN = −I₀ + ΣF/(1+i)^t; VAN(TIR) = 0'};
+    var ST=function(id,e,v){var d=e.F.map(function(x){return x[0]+' = '+(x[3]?x[3][v[x[0]]]:v[x[0]])}).join(', ');return '<div>Datos: '+d+'</div>'+(FM[id]?'<div>Fórmula: <i>'+FM[id]+'</i></div>':'')+'<hr style="border:0;border-top:1px solid var(--line)">'};
+    var ln=Math.log;
+    EX.simpleM={t:'Préstamo a plazo en meses',s:'Préstamo de $1.000 al 12 % anual por 8 meses. Práctica: $2.400 al 9 % por 5 meses da I = $90 y M = $2.490.',F:[['C','Capital ($)',1000],['i','Tasa anual (%)',12],['m','Meses',8]],fn:function(v){var I=v.C*v.i/100*v.m/12;return row('n =',f(v.m/12)+' años')+row('I =','$'+f(I))+row('M = C + I =','$'+f(v.C+I))}};
+    EX.deposito={t:'Depósitos y retiro en una fecha común',s:'Adriana deposita $15.000 el 15 dic y $10.000 el 11 mar, y retira $9.500 el 28 ene. Valora todo al 9 de mayo con 12,48 % simple anual.',F:[['i','Tasa simple anual (%)',12.48],['a','Depósito 1 ($)',15000],['da','Días hasta el 9 may',145],['b','Depósito 2 ($)',10000],['db','Días hasta el 9 may',59],['r','Retiro ($)',9500],['dr','Días hasta el 9 may',101]],fn:function(v){var g=function(M,d){return M*(1+v.i/100*d/360)},D=g(v.a,v.da)+g(v.b,v.db),R=g(v.r,v.dr);return row('Depósitos acumulados =','$'+f(D))+row('Retiro equivalente =','$'+f(R))+row('Disponible el 9 de mayo =','$'+f(D-R))+row('Interés neto =','$'+f(D-R-(v.a+v.b-v.r)))}};
+    EX.ayres={t:'Ecuación de valor con interés simple (Ayres)',s:'B debe $1.060 (préstamo con intereses) en 6 meses y $2.500 en 9 meses. Paga $2.000 hoy y X en 12 meses. Rendimiento 5 % simple, fecha focal al mes 12.',F:[['a','Deuda 1 ($)',1060],['ta','Mes deuda 1',6],['b','Deuda 2 ($)',2500],['tb','Mes deuda 2',9],['h','Pago hoy ($)',2000],['k','Mes focal',12],['i','Tasa anual (%)',5]],fn:function(v){var g=function(M,t){return M*(1+v.i/100*(v.k-t)/12)};return row('Obligaciones en la fecha focal =','$'+f(g(v.a,v.ta)+g(v.b,v.tb)))+row('Pago de hoy en la fecha focal =','$'+f(g(v.h,0)))+row('X =','$'+f(g(v.a,v.ta)+g(v.b,v.tb)-g(v.h,0)))}};
+    EX.amsimple={t:'Amortización con interés simple',s:'Un préstamo se paga en cuotas mensuales iguales con interés simple sobre el capital inicial.',F:[['C','Capital ($)',1200],['i','Tasa anual (%)',12],['m','Meses (cuotas)',6]],fn:function(v){var I=v.C*v.i/100*v.m/12;return row('Interés total =','$'+f(I))+row('Total a pagar =','$'+f(v.C+I))+row('Cuota mensual =','$'+f((v.C+I)/v.m))}};
+    var cp=function(o){return Object.assign({},EX.comp,o)},cc=function(o){return Object.assign({},EX.compc,o)};
+    EX.comp2=cp({t:'Monto con capitalización semestral',s:'Monto en 3 años de $65.000 al 10 % compuesto por semestre (resultado de clase: $87.106,22).',F:[['C','Capital ($)',65000],['j','Tasa anual (%)',10],['p','Capitalizaciones por año',2],['n','Años',3]]});
+    EX.compc5=cc({t:'Tarea 4.2, ejercicio 5',s:'¿Qué capital invertir al 13,6 % capitalizable por mes para disponer de $13.000 en 7 meses?',F:[['M','Monto ($)',13000],['j','Tasa anual (%)',13.6],['p','Capitalizaciones por año',12],['m','Meses',7]]});
+    EX.comp6=cp({t:'Tarea 4.2, ejercicio 6',s:'¿Cuánto se acumula al 18,6 % capitalizable por bimestre en 2 años si se invierten $35.000?',F:[['C','Capital ($)',35000],['j','Tasa anual (%)',18.6],['p','Capitalizaciones por año',6],['n','Años',2]]});
+    EX.comp9=cp({t:'Tarea 4.2, ejercicio 9',s:'Pagaré de $35.000 del 3 de marzo al 3 de junio, con 15,3 % anual compuesto por mes. ¿Valor nominal?',F:[['C','Préstamo ($)',35000],['j','Tasa anual (%)',15.3],['p','Capitalizaciones por año',12],['n','Años (3 meses = 0,25)',0.25]]});
+    EX.tiempoC={t:'Tiempo en interés compuesto',s:'Ejercicio 7: ¿en cuánto tiempo se duplica un capital al 11,2 % compuesto por semana? Ejercicio 10: $175.000 que se liquidan con $230.000 al 24,96 % por quincena (cambia los datos).',F:[['C','Capital ($)',1],['M','Monto ($)',2],['j','Tasa anual (%)',11.2],['p','Capitalizaciones por año',52]],fn:function(v){var np=ln(v.M/v.C)/ln(1+v.j/100/v.p);return row('np (periodos) =',f(np))+row('n =',f(np/v.p)+' años ('+f(np/v.p*12)+' meses)')}};
+    EX.tasaC={t:'Tasa en interés compuesto',s:'Ejercicio 12: un televisor de $4.500 se liquida con $5.200 a los 5 meses. ¿Tasa anual capitalizable por quincena? Ejercicio 8: capital que crece 45 % en 2 años (C = 1, M = 1,45, 24 meses).',F:[['C','Capital ($)',4500],['M','Monto ($)',5200],['p','Capitalizaciones por año',24],['m','Meses',5]],fn:function(v){var np=v.p*v.m/12;return row('np =',f(np))+row('i anual capitalizable =',pc(v.p*(P([v.M/v.C,1/np])-1)))}};
+    EX.contado={t:'Precio de contado (ejercicio 11)',s:'Computadora con $5.600 de anticipo y un pago de $10.000 a los 2 meses, con 18,72 % compuesto por mes. ¿Precio de contado?',F:[['A','Anticipo ($)',5600],['B','Pago posterior ($)',10000],['m','Meses del pago',2],['j','Tasa anual (%)',18.72],['p','Capitalizaciones por año',12]],fn:function(v){var vp=v.B/P([1+v.j/100/v.p,v.p*v.m/12]);return row('Valor presente del pago =','$'+f(vp))+row('Precio de contado =','$'+f(v.A+vp))}};
+    EX.vfvp={t:'Valor futuro y valor presente',s:'Ejemplo 1: $2.000 al 3 % mensual por 6 meses da $2.388,10. Ejemplo 2: para tener $5.000 en 10 meses al 2 % mensual se invierten $4.101,62 (cambia a Valor presente).',F:[['k','Calcular',0,['Valor futuro','Valor presente']],['x','Cantidad ($)',2000],['i','Tasa por periodo (%)',3],['n','Periodos',6]],fn:function(v){var q=P([1+v.i/100,v.n]);return v.k==0?row('VF =','$'+f(v.x*q))+row('Interés =','$'+f(v.x*q-v.x)):row('VP =','$'+f(v.x/q))}};
+    EX.digna={t:'Digna Abreu: ecuación de valor con fecha focal',s:'Recibió $78.000 al 24 % convertible mensual y paga $18.000 a 1,5 meses, $30.000 a 4 meses y un último pago a 8 meses. Resultado: $38.443,84. Prueba fecha focal 4 y da lo mismo.',F:[['P','Préstamo ($)',78000],['j','Tasa anual (%)',24],['A','Pago 1 ($)',18000],['t1','Mes pago 1',1.5],['B','Pago 2 ($)',30000],['t2','Mes pago 2',4],['T','Mes pago final',8],['F','Mes fecha focal',8]],fn:function(v){var q=1+v.j/100/12,X=(v.P*P([q,v.F])-v.A*P([q,v.F-v.t1])-v.B*P([q,v.F-v.t2]))/P([q,v.F-v.T]);return row('Pago final X =','$'+f(X))+row('Interés total =','$'+f(v.A+v.B+X-v.P))}};
+    EX.diario={t:'Deuda con capitalización diaria',s:'Debe $30.000 el 12 de junio y $45.000 el 10 de diciembre; el primero no se pagó. ¿Cuánto pagar el 5 de noviembre al 54 % capitalizable diariamente? (146 y 35 días)',F:[['A','Pago atrasado ($)',30000],['n1','Días de atraso',146],['B','Pago futuro ($)',45000],['n2','Días de anticipo',35],['j','Tasa anual (%)',54],['p','Días por año',360]],fn:function(v){var q=1+v.j/100/v.p;return row('X =','$'+f(v.A*P([q,v.n1])+v.B*P([q,-v.n2])))}};
+    EX.perpetua={t:'Anualidad perpetua',s:'Una beca mensual se paga con los intereses de un capital donado. ¿Qué capital la sostiene?',F:[['R','Renta mensual ($)',200],['j','Tasa anual (%)',6],['p','Pagos por año',12]],fn:function(v){return row('C = R / i =','$'+f(v.R/(v.j/100/v.p)))}};
+    var og=EX.grad.fn;EX.grad.fn=function(v){var q=1+v.i/100,k,vp=0,h='<table style="width:100%;border-collapse:collapse;margin-top:8px"><tr><td>Año</td><td>Pago</td><td>Factor VP</td><td>Valor presente</td></tr>';for(k=1;k<=Math.min(v.n,30);k++){var a=v.A+(k-1)*v.G,fa=1/P([q,k]);vp+=a*fa;h+='<tr><td>'+k+'</td><td>$'+f(a)+'</td><td>'+fa.toFixed(4)+'</td><td>$'+f(a*fa)+'</td></tr>'}return og(v)+h+'</table>'};
+    EX.amort={t:'Tabla de amortización (cuota fija)',s:'Préstamo pagado en cuotas fijas con interés compuesto. Se muestran hasta 12 periodos.',F:[['C','Préstamo ($)',10000],['j','Tasa anual (%)',12],['p','Pagos por año',12],['y','Años',1]],fn:function(v){var i=v.j/100/v.p,n=Math.round(v.p*v.y),R=v.C*i/(1-P([1+i,-n])),s=v.C,k,h='<table style="width:100%;border-collapse:collapse;margin-top:8px"><tr><td>N.°</td><td>Cuota</td><td>Interés</td><td>Capital</td><td>Saldo</td></tr>';for(k=1;k<=Math.min(n,12);k++){var it=s*i;s-=R-it;h+='<tr><td>'+k+'</td><td>'+f(R)+'</td><td>'+f(it)+'</td><td>'+f(R-it)+'</td><td>'+f(Math.max(s,0))+'</td></tr>'}return row('Cuota fija R =','$'+f(R))+row('Total pagado =','$'+f(R*n))+row('Interés total =','$'+f(R*n-v.C))+h+'</table>'}};
+    EX.tir={t:'VAN, TIR y CAUE de un proyecto',s:'Un proyecto de TI requiere una inversión inicial y genera ahorros durante 5 años. ¿Conviene?',F:[['I','Inversión inicial ($)',10000],['a','Flujo año 1',3000],['b','Flujo año 2',3500],['c','Flujo año 3',4000],['d','Flujo año 4',4500],['e','Flujo año 5',5000],['i','Tasa mínima (%)',10]],fn:function(v){var fl=[v.a,v.b,v.c,v.d,v.e],nv=function(r){return fl.reduce(function(s,x,k){return s+x/P([1+r,k+1])},-v.I)},lo=-0.99,hi=10,m,k;for(k=0;k<200;k++){m=(lo+hi)/2;if(nv(m)>0)lo=m;else hi=m}var i=v.i/100,van=nv(i);return row('VAN =','$'+f(van))+row('TIR =',pc(m))+row('CAUE =','$'+f(van*i/(1-P([1+i,-5]))))+row('Decisión:',van>0?'conviene (VAN > 0)':'no conviene (VAN < 0)')}};
+
+    var an=function(o){return Object.assign({},EX.anual,o)};
+    var AF=function(R,j,p,y,k){return [['R','Renta ($)',R],['j','Tasa anual (%)',j],['p','Pagos y capitalizaciones por año',p],['y','Años',y],['k','Tipo',k,['Ordinaria (vencida)','Anticipada']]]};
+    EX.c13={t:'Tarea 4.2, ejercicio 13',s:'¿Qué día se cancela con $21.000 un crédito de $18.750 concedido el 5 de junio con cargos de 16,72 % compuesto por día?',F:[['C','Crédito ($)',18750],['M','Pago ($)',21000],['j','Tasa anual (%)',16.72],['p','Días por año',360]],fn:function(v){var n=ln(v.M/v.C)/ln(1+v.j/100/v.p),d=new Date(Date.UTC(2026,5,5)+Math.round(n)*864e5);return row('Días =',f(n)+' (≈ '+Math.round(n)+')')+row('Fecha de pago ≈',d.toLocaleDateString('es-EC',{day:'numeric',month:'long',timeZone:'UTC'}))}};
+    EX.c14={t:'Tarea 4.2, ejercicio 14',s:'Precio de 5 impresoras que se pagan con anticipo del 30 % y dos abonos de $7.000 y $9.000 a 2 y 3 meses, al 9,6 % capitalizable por quincena.',F:[['u','Anticipo (%)',30],['a','Abono 1 ($)',7000],['m1','Mes abono 1',2],['b','Abono 2 ($)',9000],['m2','Mes abono 2',3],['j','Tasa anual (%)',9.6],['p','Capitalizaciones por año',24]],fn:function(v){var g=function(A,m){return A/P([1+v.j/100/v.p,v.p*m/12])},vp=g(v.a,v.m1)+g(v.b,v.m2),pr=vp/(1-v.u/100);return row('VP de los abonos =','$'+f(vp))+row('Precio de las 5 impresoras =','$'+f(pr))+row('Anticipo =','$'+f(pr*v.u/100))+row('Precio por impresora =','$'+f(pr/5))}};
+    EX.c15={t:'Tarea 4.2, ejercicio 15',s:'Refrigerador de contado $7.850, con anticipo del 35 % y un pago adicional de $5.650. ¿Cuánto tiempo después se paga, al 18,6 % capitalizable por semana?',F:[['c','Precio de contado ($)',7850],['u','Anticipo (%)',35],['M','Pago adicional ($)',5650],['j','Tasa anual (%)',18.6],['p','Capitalizaciones por año',52]],fn:function(v){var S=v.c*(1-v.u/100),np=ln(v.M/S)/ln(1+v.j/100/v.p);return row('Saldo a financiar =','$'+f(S))+row('Periodos np =',f(np)+' semanas')+row('Tiempo =',f(np/v.p*12)+' meses')}};
+    EX.t1={t:'Tarea semana 5, ejercicio 1 (Pedro Olivo)',s:'Depósito de $25.000 al 0,75 % quincenal. Dos retiros iguales a los 2 y 6 meses, depósito de $20.000 a los 9 meses y saldo de $24.894,97 a los 12 meses. Fecha focal: mes 12 (1 mes = 2 quincenas).',F:[['C','Depósito inicial ($)',25000],['j','Tasa quincenal (%)',0.75],['d','Depósito mes 9 ($)',20000],['B','Saldo mes 12 ($)',24894.97]],fn:function(v){var q=1+v.j/100,R=(v.C*P([q,24])+v.d*P([q,6])-v.B)/(P([q,20])+P([q,12]));return row('Valor de cada retiro R =','$'+f(R))}};
+    EX.t2={t:'Tarea semana 5, ejercicio 2',s:'Deuda de 2 partidas de $180.000 a 4 y 8 meses, que se liquida con 4 abonos semestrales desde hoy (meses 0, 6, 12, 18). Pagos 2 y 3 = doble del primero; el cuarto = triple. Tasa 18 % convertible bimestralmente. Fecha focal: hoy.',F:[['D','Cada partida ($)',180000],['m1','Mes partida 1',4],['m2','Mes partida 2',8],['j','Tasa anual (%)',18],['p','Capitalizaciones por año',6],['k2','Pago 2 (× primero)',2],['k3','Pago 3 (× primero)',2],['k4','Pago 4 (× primero)',3]],fn:function(v){var w=function(m){return P([1+v.j/100/v.p,-v.p*m/12])},x=v.D*(w(v.m1)+w(v.m2))/(1+v.k2*w(6)+v.k3*w(12)+v.k4*w(18));return row('Pago 1 =','$'+f(x))+row('Pago 2 =','$'+f(v.k2*x))+row('Pago 3 =','$'+f(v.k3*x))+row('Pago 4 =','$'+f(v.k4*x))}};
+    EX.t3={t:'Tarea semana 5, ejercicio 3',s:'Se invierten $1.500 al 1,5 % efectivo mensual durante 8 meses. Valor futuro.',F:[['C','Capital ($)',1500],['i','Tasa mensual (%)',1.5],['n','Meses',8]],fn:function(v){return row('VF = VP(1 + i)^n =','$'+f(v.C*P([1+v.i/100,v.n])))}};
+    EX.t4={t:'Tarea semana 5, ejercicio 4',s:'Una obligación de $4.800 vence en 12 meses. Valor actual al 1,2 % mensual.',F:[['M','Obligación ($)',4800],['i','Tasa mensual (%)',1.2],['n','Meses',12]],fn:function(v){return row('VP = VF/(1 + i)^n =','$'+f(v.M/P([1+v.i/100,v.n])))}};
+    EX.t5=Object.assign({},EX.valor,{t:'Tarea semana 5, ejercicio 5',s:'Deuda de $2.500 hoy y otra de $1.800 en 4 meses. Se propone pagar $2.000 hoy y X en 6 meses. Tasa 1,8 % mensual, fecha focal en el mes 6.',F:[['a','Deuda hoy ($)',2500],['b','Deuda posterior ($)',1800],['t','Mes de la deuda posterior',4],['h','Pago hoy ($)',2000],['i','Tasa mensual (%)',1.8],['k','Mes focal',6]]});
+    EX.t6={t:'Tarea semana 5, ejercicio 6',s:'No se pueden sumar $1.000 de hoy con $1.200 de dentro de un año, porque el dinero vale distinto en el tiempo: hay que llevar ambos a una misma fecha.',F:[['A','Cantidad hoy ($)',1000],['B','Cantidad futura ($)',1200],['i','Tasa por periodo (%)',8],['n','Periodos',1]],fn:function(v){var q=P([1+v.i/100,v.n]);return row('Suma incorrecta =','$'+f(v.A+v.B))+row('Suma correcta hoy =','$'+f(v.A+v.B/q))+row('Suma correcta en el periodo '+v.n+' =','$'+f(v.A*q+v.B))}};
+    EX.t7={t:'Tarea semana 5, ejercicio 7',s:'Compare A) $3.600 hoy con B) $4.000 dentro de 9 meses, tasa efectiva mensual 1,1 %.',F:[['A','Oferta A hoy ($)',3600],['B','Oferta B futura ($)',4000],['m','Meses de B',9],['i','Tasa mensual (%)',1.1]],fn:function(v){var b=v.B/P([1+v.i/100,v.m]);return row('Valor hoy de A =','$'+f(v.A))+row('Valor hoy de B =','$'+f(b))+row('Mayor valor equivalente:',b>v.A?'oferta B':'oferta A')}};
+    EX.t8={t:'Tarea semana 5, ejercicio 8',s:'Una inversión de $2.200 se convierte en $2.600 en 10 meses. Tasa efectiva mensual.',F:[['C','Inversión ($)',2200],['M','Monto ($)',2600],['n','Meses',10]],fn:function(v){return row('i = (M/C)^(1/n) − 1 =',pc(P([v.M/v.C,1/v.n])-1))}};
+    EX.t9={t:'Tarea semana 5, ejercicio 9',s:'Línea de tiempo de una deuda con tres pagos: $700 en el mes 2, $900 en el mes 5 y $1.100 en el mes 8. Valor equivalente en el mes 8 al 1 % mensual.',F:[['a','Pago 1 ($)',700],['ta','Mes',2],['b','Pago 2 ($)',900],['tb','Mes',5],['c','Pago 3 ($)',1100],['tc','Mes',8],['k','Mes focal',8],['i','Tasa mensual (%)',1]],fn:function(v){var q=1+v.i/100,g=function(M,t){return M*P([q,v.k-t])};return row('Línea de tiempo:','mes '+v.ta+' ($'+f(v.a)+') — mes '+v.tb+' ($'+f(v.b)+') — mes '+v.tc+' ($'+f(v.c)+') — focal: mes '+v.k)+row('Valor equivalente =','$'+f(g(v.a,v.ta)+g(v.b,v.tb)+g(v.c,v.tc)))}};
+    EX.vencida=an({t:'Anualidad vencida (ordinaria)',s:'Primera renta al final del primer periodo, como en la amortización de un crédito. Ejemplo: mensualidades de $500 al 12 % por 2 años.'});
+    EX.anticipada=an({t:'Anualidad anticipada',s:'Rentas al inicio de cada periodo, como depósitos mensuales desde la apertura de una cuenta. Ejemplo: $500 mensuales al 12 % por 2 años.',F:AF(500,12,12,2,1)});
+    EX.cierta=an({t:'Anualidad cierta',s:'Se conocen las fechas inicial y final. Ejemplo: crédito automotriz con 36 mensualidades de $400 al 14,4 %.',F:AF(400,14.4,12,3,0)});
+    EX.inmediata=an({t:'Anualidad inmediata',s:'Los pagos empiezan desde el primer periodo. Ejemplo: abonos de $800 mensuales desde el día de la compra de un departamento (anticipada), 9 % por 3 años.',F:AF(800,9,12,3,1)});
+    EX.simpleA=an({t:'Anualidad simple',s:'La frecuencia de pago coincide con la de capitalización. Ejemplo: depósitos mensuales de $300 a una cuenta que rinde 11 % compuesto por mes, durante 5 años.',F:AF(300,11,12,5,0)});
+    EX.eventual={t:'Anualidad eventual (plazo desconocido)',s:'No se conoce una fecha extrema, como una pensión que termina al fallecer. Aquí: ¿en cuánto tiempo se agota un capital con retiros de renta fija?',F:[['C','Capital ($)',20000],['R','Retiro por periodo ($)',500],['j','Tasa anual (%)',12],['p','Retiros por año',12]],fn:function(v){var i=v.j/100/v.p,x=1-v.C*i/v.R;if(x<=0)return row('Resultado:','nunca se agota: la renta no supera el interés');var n=-ln(x)/ln(1+i);return row('n = −ln(1 − C·i/R)/ln(1 + i) =',f(n)+' periodos')+row('Plazo =',f(n/v.p)+' años')}};
+    EX.diferida={t:'Anualidad diferida',s:'Compre ahora y pague después: 12 abonos de $200 con 3 meses de gracia (primer pago al final del mes 4), 12 % capitalizable por mes.',F:[['R','Renta ($)',200],['j','Tasa anual (%)',12],['p','Pagos por año',12],['n','Número de pagos',12],['d','Periodos de gracia',3]],fn:function(v){var i=v.j/100/v.p,a=v.R*(1-P([1+i,-v.n]))/i;return row('VP al inicio del pago =','$'+f(a))+row('VP hoy = VP·(1 + i)^−d =','$'+f(a*P([1+i,-v.d])))}};
+    EX.general={t:'Anualidad general',s:'Los periodos de capitalización difieren de los de pago. Ejemplo: renta mensual de $1.000 con 12 % capitalizable por trimestre durante 2 años.',F:[['R','Renta ($)',1000],['j','Tasa anual (%)',12],['pc','Capitalizaciones por año',4],['pp','Pagos por año',12],['y','Años',2]],fn:function(v){var i=P([1+v.j/100/v.pc,v.pc/v.pp])-1,n=v.pp*v.y,u=P([1+i,n]);return row('Tasa equivalente por periodo de pago =',pc(i))+row('Monto M =','$'+f(v.R*(u-1)/i))+row('Valor presente C =','$'+f(v.R*(1-1/u)/i))}};
+    EX.reqv={t:'Rentas equivalentes',s:'¿Qué renta mensual equivale a rentas trimestrales de $1.500 durante 3 años, con 12 % capitalizable por mes? (mismo monto final)',F:[['R1','Renta original ($)',1500],['pp1','Pagos por año (original)',4],['j','Tasa anual (%)',12],['pc','Capitalizaciones por año',12],['y','Años',3],['pp2','Pagos por año (nueva)',12]],fn:function(v){var e=function(pp){return P([1+v.j/100/v.pc,v.pc/pp])-1},i1=e(v.pp1),i2=e(v.pp2),M=v.R1*(P([1+i1,v.pp1*v.y])-1)/i1;return row('Monto de la serie original =','$'+f(M))+row('Renta equivalente =','$'+f(M*i2/(P([1+i2,v.pp2*v.y])-1)))}};
+    EX.ahorro={t:'Aplicación: meta de ahorro',s:'¿Cuánto ahorrar cada mes para reunir $8.000 (p. ej. un servidor) en 2 años al 9 % capitalizable por mes?',F:[['M','Meta ($)',8000],['j','Tasa anual (%)',9],['p','Depósitos por año',12],['y','Años',2]],fn:function(v){var i=v.j/100/v.p;return row('R = M·i/((1 + i)^n − 1) =','$'+f(v.M*i/(P([1+i,v.p*v.y])-1)))}};
+    EX.multiple={t:'Aplicaciones múltiples: compra a crédito',s:'Un equipo se paga con $1.000 de anticipo, 12 cuotas mensuales de $300 y un pago final de $2.000 en el mes 18, al 12 % capitalizable por mes. Precio de contado.',F:[['A','Anticipo ($)',1000],['R','Cuota ($)',300],['n','Número de cuotas',12],['B','Pago final ($)',2000],['m','Mes del pago final',18],['j','Tasa anual (%)',12]],fn:function(v){var i=v.j/100/12,a=v.R*(1-P([1+i,-v.n]))/i,b=v.B*P([1+i,-v.m]);return row('VP de las cuotas =','$'+f(a))+row('VP del pago final =','$'+f(b))+row('Precio de contado =','$'+f(v.A+a+b))}};
+    EX.resumen={t:'Resumen: renta de una anualidad vencida',s:'Despejando R de la fórmula del valor presente: cuota de un crédito de $12.000 a 24 meses al 18 % capitalizable por mes.',F:[['C','Capital ($)',12000],['j','Tasa anual (%)',18],['p','Pagos por año',12],['y','Años',2]],fn:function(v){var i=v.j/100/v.p;return row('R = C·i/(1 − (1 + i)^−n) =','$'+f(v.C*i/(1-P([1+i,-v.p*v.y]))))}};
+    FM.c13=FM.tiempoC;FM.c14='Precio = VP de abonos / (1 − anticipo)';FM.c15='np = ln(M/saldo)/ln(1 + i/p)';FM.t1='Σ valores en el mes 12: C(1+i)^24 − R(1+i)^20 − R(1+i)^12 + D(1+i)^6 = saldo';FM.t2='VP de la deuda = x + 2x·v^3 + 2x·v^6 + 3x·v^9 (v = 1/(1 + i/p))';FM.t3=FM.t4=FM.vfvp;FM.t5=FM.valor;FM.t6='VP = VF/(1 + i)^n';FM.t7='VP = VF/(1 + i)^n; se compara en la misma fecha';FM.t8='i = (M/C)^(1/n) − 1';FM.t9='Σ M·(1 + i)^(fecha focal − t)';FM.eventual='n = −ln(1 − C·i/R)/ln(1 + i)';FM.diferida='VP = R·[(1 − (1+i)^−n)/i]·(1+i)^−d';FM.general='i_pago = (1 + j/pc)^(pc/pp) − 1; luego fórmulas de anualidad simple';FM.reqv='M igual en ambas series; R₂ = M·i₂/((1+i₂)^n₂ − 1)';FM.ahorro='R = M·i/((1 + i)^n − 1)';FM.multiple='Precio = anticipo + VP cuotas + VP pago final';FM.resumen='R = C·i/(1 − (1 + i)^−n)';['vencida','anticipada','cierta','inmediata','simpleA'].forEach(function(k){FM[k]=FM.anual});
+    document.querySelectorAll('[data-ex]').forEach(function(slot){
+     slot.dataset.ex.split(',').forEach(function(id){
+      var e=EX[id],box=document.createElement('div');box.className='ex';
+      var h='<h4>'+e.t+'</h4><div class="st">'+e.s+'</div><div class="grid">';
+      e.F.forEach(function(x){h+='<label>'+x[1]+(x[3]?'<select name="'+x[0]+'">'+x[3].map(function(o,k){return '<option value="'+k+'"'+(k==x[2]?' selected':'')+'>'+o+'</option>'}).join('')+'</select>':'<input type="number" step="any" name="'+x[0]+'" value="'+x[2]+'">')+'</label>'});
+      box.innerHTML=h+'</div><div class="out" aria-live="polite"></div>';
+      var out=box.querySelector('.out'),upd=function(){var v={};box.querySelectorAll('input,select').forEach(function(el){v[el.name]=parseFloat(el.value)});out.innerHTML=ST(id,e,v)+e.fn(v)};
+      box.addEventListener('input',upd);upd();slot.appendChild(box);
+     });
+    });
+    /* Parallax: escala 0.7→1.2, opacidad 0→1 en 600px, ease power2.out, y 20 % más lento que el scroll */
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll('.pimg').forEach(function(img){
+     if(reduce){gsap.set(img,{scale:1,opacity:1});return}
+     gsap.set(img,{scale:.7,opacity:0,y:0});
+     var tl=gsap.timeline({scrollTrigger:{trigger:img,start:'top bottom',end:'+=600',scrub:true}});
+     tl.to(img,{scale:1.2,opacity:1,ease:'power2.out',duration:1},0).to(img,{y:120,ease:'none',duration:1},0);
+    });
+    })();
+</script>
+</body>
+</html>
